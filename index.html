@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>懸浮工具集 | BS.TOOLS</title>
+    <meta
+      name="description"
+      content="SnipeClock 搶票懸浮時鐘與 RamGuard CPU / RAM 系統懸浮監控"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- 背景環境光暈 -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <!-- 頂部導覽列 -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" id="nav-brand">BS.TOOLS</a>
+
+        <nav class="nav-links" aria-label="主要導覽">
+          <a href="#projects">工具專案</a>
+          <a href="#tools" id="nav-tools-link">線上工具</a>
+          <a href="#about">關於</a>
+          <a href="#notes" id="nav-notes-link">日誌</a>
+          <a href="#contact">聯絡</a>
+        </nav>
+
+        <div class="nav-actions">
+          <!-- 僅於本機預覽 (localhost) 時由 app.js 自動顯示 -->
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm"
+            id="open-editor-btn"
+            title="本機預覽專用：即時修改並匯出 site-config.js"
+            hidden
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span>試改內容</span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="切換深淺色主題"
+            title="切換深淺色主題"
+          >
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero 主視覺 -->
+      <section class="hero container">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="hero-status">載入中...</span>
+          </div>
+
+          <div class="hero-identity">
+            <div class="avatar" id="hero-avatar" aria-hidden="true">BS</div>
+            <div>
+              <h1 class="hero-name" id="hero-name">bs6487666</h1>
+              <p class="hero-role" id="hero-role"></p>
+            </div>
+          </div>
+
+          <h2 class="hero-headline" id="hero-headline"></h2>
+          <p class="hero-bio" id="hero-bio"></p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>查看工具</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">聯絡與回饋</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 公開工具專案區塊 -->
+      <section class="section container" id="projects">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="section-eyebrow">PROJECTS</span>
+            <h2 class="section-title">公開工具專案</h2>
+          </div>
+          <div class="section-controls">
+            <input
+              type="search"
+              class="search-input"
+              id="project-search"
+              placeholder="搜尋工具或功能..."
+              aria-label="搜尋工具專案"
+            />
+            <div class="filter-bar" id="project-filters" role="tablist" aria-label="篩選工具分類"></div>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </section>
+
+      <!-- 線上小工具區（config.tools 為空時自動隱藏） -->
+      <section class="section container" id="tools" hidden>
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="section-eyebrow">AD-FREE TOOLBOX</span>
+            <h2 class="section-title">線上無廣告小工具</h2>
+          </div>
+          <div class="section-controls">
+            <input
+              type="search"
+              class="search-input"
+              id="tool-search"
+              placeholder="搜尋線上工具..."
+              aria-label="搜尋線上工具"
+            />
+            <div class="filter-bar" id="tool-filters" role="tablist" aria-label="篩選線上工具分類"></div>
+          </div>
+        </div>
+
+        <div class="tools-grid" id="tools-grid"></div>
+      </section>
+
+      <!-- Bento 關於區塊 -->
+      <section class="section container" id="about">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">ABOUT</span>
+          <h2 class="section-title">關於這套工具</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card bento-wide reveal">
+            <div class="card-label">簡介</div>
+            <p class="about-story" id="about-story"></p>
+            <div class="tag-list" id="about-tags"></div>
+          </article>
+
+          <article class="card bento-clock reveal">
+            <div class="card-label">時區</div>
+            <div class="clock-location" id="clock-location">Taiwan (UTC+8)</div>
+            <div class="clock-time" id="clock-time">--:--:--</div>
+            <div class="clock-sub" id="clock-date">載入時間中...</div>
+          </article>
+
+          <article class="card bento-full reveal">
+            <div class="card-label" id="now-title">設計原則</div>
+            <ul class="now-list" id="now-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 日誌區塊（config.notes 為空時自動隱藏） -->
+      <section class="section container" id="notes">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">NOTES</span>
+          <h2 class="section-title">更新日誌</h2>
+        </div>
+
+        <div class="notes-list" id="notes-list"></div>
+      </section>
+
+      <!-- 聯絡方式 -->
+      <section class="section container" id="contact">
+        <div class="contact-card card reveal">
+          <div class="contact-main">
+            <span class="section-eyebrow">CONTACT</span>
+            <h2 class="section-title">回饋與建議</h2>
+            <p class="contact-desc">
+              對懸浮時鐘或系統監控工具有使用問題、Bug 回報或功能建議，歡迎透過以下連結聯繫。
+            </p>
+
+            <div class="email-row" id="email-row" hidden>
+              <a href="mailto:" class="email-link" id="contact-email-link"></a>
+              <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">
+                複製 Email
+              </button>
+            </div>
+          </div>
+
+          <div class="social-grid" id="social-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p id="footer-copy">© 2026 bs6487666. Built with clean HTML, CSS &amp; JS.</p>
+        <a href="#top" class="back-top">回到頂部 ↑</a>
+      </div>
+    </footer>
+
+    <!-- 詳細內容 Modal -->
+    <div class="modal-backdrop" id="detail-modal" hidden>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <span class="badge" id="modal-badge">分類</span>
+          <button type="button" class="icon-btn" id="modal-close" aria-label="關閉視窗">
+            ✕
+          </button>
+        </div>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <div class="modal-meta" id="modal-meta"></div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer" id="modal-footer"></div>
+      </div>
+    </div>
+
+    <!-- 右側「即時試改內容」抽屜（僅本機預覽可開啟） -->
+    <aside class="drawer-backdrop" id="editor-drawer" hidden>
+      <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="即時編輯個人網站內容">
+        <div class="drawer-header">
+          <div>
+            <h3>快速試改網站內容</h3>
+            <p>本機預覽專用・修改會暫存在瀏覽器</p>
+          </div>
+          <button type="button" class="icon-btn" id="close-editor-btn" aria-label="關閉面板">
+            ✕
+          </button>
+        </div>
+
+        <form class="drawer-form" id="editor-form">
+          <label class="field">
+            <span>左上角品牌名</span>
+            <input type="text" name="brand" />
+          </label>
+          <label class="field">
+            <span>顯示名稱</span>
+            <input type="text" name="name" />
+          </label>
+          <label class="field">
+            <span>頭像文字或 Emoji</span>
+            <input type="text" name="avatarText" maxlength="4" />
+          </label>
+          <label class="field">
+            <span>頭銜 / 標籤</span>
+            <input type="text" name="role" />
+          </label>
+          <label class="field">
+            <span>狀態列文字</span>
+            <input type="text" name="status" />
+          </label>
+          <label class="field">
+            <span>主標語</span>
+            <input type="text" name="headline" />
+          </label>
+          <label class="field">
+            <span>簡介</span>
+            <textarea name="bio" rows="3"></textarea>
+          </label>
+          <label class="field">
+            <span>Email（留空則隱藏）</span>
+            <input type="email" name="email" />
+          </label>
+
+          <div class="field">
+            <span>主題強調色</span>
+            <div class="swatch-row" id="accent-swatches"></div>
+          </div>
+
+          <div class="drawer-actions">
+            <button type="button" class="btn btn-primary" id="export-config-btn">
+              下載更新後的 site-config.js
+            </button>
+            <button type="button" class="btn btn-ghost" id="reset-config-btn">
+              重設回預設值
+            </button>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Toast 提示 -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./site-config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
